@@ -171,7 +171,7 @@
                             <input type="hidden" name="thanh_toans" value="{{ serialize($giohangs) }}" />
 
                             <br>
-                            <button type="submit" class="btn btn-success btn-block">Thanh Toán</button>
+                            <button type="button" id="btnOpenReview" class="btn btn-success btn-block">Thanh Toán</button>
 
                         </div>
                     </form>
@@ -190,6 +190,86 @@
                                     <th scope="col">Tiền</th>
                                 </tr>
                             </thead>
+
+                        <!-- Modal review trước khi submit -->
+                        <div class="modal fade" id="modalReviewPayment" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Kiểm tra thông tin trước khi thanh toán</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <dl class="row">
+                                            <dt class="col-sm-4">Hình thức thanh toán</dt>
+                                            <dd class="col-sm-8" id="rv_method"></dd>
+
+                                            <dt class="col-sm-4">Tên người nhận</dt>
+                                            <dd class="col-sm-8" id="rv_name"></dd>
+
+                                            <dt class="col-sm-4">Số điện thoại</dt>
+                                            <dd class="col-sm-8" id="rv_phone"></dd>
+
+                                            <dt class="col-sm-4">Địa chỉ nhận</dt>
+                                            <dd class="col-sm-8" id="rv_address"></dd>
+
+                                            <dt class="col-sm-4">Ghi chú</dt>
+                                            <dd class="col-sm-8" id="rv_note"></dd>
+
+                                            <dt class="col-sm-4">Tổng tiền</dt>
+                                            <dd class="col-sm-8 text-success fw-bold" id="rv_total"></dd>
+                                        </dl>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sửa</button>
+                                        <button type="button" id="btnConfirmCheckout" class="btn btn-primary">Xác nhận và thanh toán</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                        window.addEventListener('load', function(){
+                            if (typeof bootstrap === 'undefined') {
+                                console.error('Bootstrap JS not loaded yet. Review modal will not work.');
+                                return;
+                            }
+
+                            var btn = document.getElementById('btnOpenReview');
+                            var modalEl = document.getElementById('modalReviewPayment');
+                            if (!modalEl) return;
+                            var modal = new bootstrap.Modal(modalEl);
+                            var btnConfirm = document.getElementById('btnConfirmCheckout');
+
+                            btn && btn.addEventListener('click', function(){
+                                // lấy giá trị từ form
+                                var method = document.getElementById('hinh_thuc_thanh_toan');
+                                var methodText = method.options[method.selectedIndex].text;
+                                var name = document.querySelector('input[name="ten_nguoi_nhan"]').value || '';
+                                var phone = document.querySelector('input[name="sdt"]').value || '';
+                                var address = document.querySelector('input[name="dia_chi_nhan"]').value || '';
+                                var note = document.querySelector('textarea[name="ghi_chu"]').value || '';
+
+                                var totalEl = document.querySelector('tr.text-success th:last-child');
+                                var totalText = totalEl ? totalEl.textContent.trim() : '{{ number_format($tongtien + 32000) }} VNĐ';
+
+                                document.getElementById('rv_method').textContent = methodText;
+                                document.getElementById('rv_name').textContent = name;
+                                document.getElementById('rv_phone').textContent = phone;
+                                document.getElementById('rv_address').textContent = address;
+                                document.getElementById('rv_note').textContent = note;
+                                document.getElementById('rv_total').textContent = totalText;
+
+                                modal.show();
+                            });
+
+                            btnConfirm && btnConfirm.addEventListener('click', function(){
+                                // submit form (form là phần tử chứa nút)
+                                var form = document.querySelector('form[action="/thanh-toan/hoadon"]');
+                                if(form) form.submit();
+                            });
+                        });
+                        </script>
                             <tbody>
                                 @foreach ($giohangs as $giohang)
                                     <tr>

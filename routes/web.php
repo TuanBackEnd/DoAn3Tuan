@@ -30,6 +30,7 @@ Route::get('/cua-hang/san-pham={slug}', [MainController::class, 'sanpham']);
 Route::post('/tim-kiem', [MainController::class, 'timkiem']);
 Route::get('/gioi-thieu', [MainController::class, 'aboutUs']);
 Route::get('/lich-su-mua-hang', [DonHangController::class, 'lichSuMuaHang'])->name('donhang.lichsu');
+Route::post('/donhang/huy/{id}', [DonHangController::class, 'huyDonHang'])->name('donhang.huy');
 Route::get('/thanh-toan', [DonHangController::class, 'index']);
 Route::post('/thanh-toan', [DonHangController::class, 'thanhtoan']);
 Route::post('/thanh-toan/hoadon', [DonHangController::class, 'store']);
