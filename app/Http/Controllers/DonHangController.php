@@ -325,6 +325,47 @@ public function destroy($id)
 }
 
 
+    /**
+     * Hủy đơn hàng bởi khách hàng (nếu chưa đang giao hoặc đã giao)
+     */
+    public function huyDonHang($id)
+    {
+        $donhang = DonHang::find($id);
+
+        if (!$donhang) {
+            return redirect()->back()->with('error', 'Đơn hàng không tồn tại.');
+        }
+
+        $userForeignKey = Schema::hasColumn('don_hang', 'id_user') ? 'id_user' : 'id_khach_hang';
+        $currentUserId = session('DangNhap');
+        if ($donhang->$userForeignKey != $currentUserId) {
+            return redirect()->back()->with('error', 'Bạn không có quyền hủy đơn hàng này.');
+        }
+
+        $status = mb_strtolower($donhang->trang_thai ?? '');
+        $isBeingDelivered = (strpos($status, 'đang giao') !== false) || (strpos($status, 'dang giao') !== false);
+        $isDelivered = (strpos($status, 'đã giao') !== false) || (strpos($status, 'da giao') !== false);
+
+        if ($isBeingDelivered || $isDelivered) {
+            return redirect()->back()->with('error', 'Đơn hàng đang giao hoặc đã giao, không thể hủy.');
+        }
+
+        // Trả lại tồn kho cho các chi tiết đơn hàng
+        foreach ($donhang->chitietDonHang as $ct) {
+            $chiTietGiay = ChiTietGiay::find($ct->id_chitiet_giay);
+            if ($chiTietGiay) {
+                $chiTietGiay->so_luong += $ct->so_luong;
+                $chiTietGiay->save();
+            }
+        }
+
+        $donhang->trang_thai = 'Đã hủy bởi khách';
+        $donhang->save();
+
+        return redirect()->back()->with('success', 'Đã hủy đơn hàng thành công.');
+    }
+
+
 
 
 }

@@ -28,6 +28,8 @@ class CommentController extends Controller
 
         return redirect()->route('comment.index')->with('success', 'Comment updated successfully.');
     }
+
+    //xóa bình luận
     public function destroy($id)
     {
         $comment = Comment::findOrFail($id);

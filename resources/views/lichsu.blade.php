@@ -44,13 +44,27 @@
                         <td class="text-center">{{ $donhang->created_at ? $donhang->created_at->format('d/m/Y H:i') : '' }}</td>
                         <td class="text-center">{{ $donhang->trang_thai ?? 'Chờ duyệt' }}</td>
                         <td class="text-center">
-                            <button 
-                                class="btn btn-sm btn-outline-primary shadow-sm fw-bold"
-                                data-bs-toggle="modal"
-                                data-bs-target="#modalChiTietDonHang{{ $donhang->id_don_hang }}"
-                            >
-                                Xem
-                            </button>
+                          <button 
+                            class="btn btn-sm btn-outline-primary shadow-sm fw-bold"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalChiTietDonHang{{ $donhang->id_don_hang }}"
+                          >
+                            Xem
+                          </button>
+                          <?php
+                            $status = mb_strtolower($donhang->trang_thai ?? '');
+                            $isBeingDelivered = (strpos($status, 'đang giao') !== false) || (strpos($status, 'dang giao') !== false);
+                            $isDelivered = (strpos($status, 'đã giao') !== false) || (strpos($status, 'da giao') !== false);
+                            $canCancel = !($isBeingDelivered || $isDelivered);
+                          ?>
+                          @if($canCancel)
+                            <form method="POST" action="{{ route('donhang.huy', ['id' => $donhang->id_don_hang]) }}" class="d-inline ms-2">
+                              @csrf
+                              <button type="submit" class="btn btn-sm btn-outline-danger shadow-sm fw-bold" onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này?');">Hủy</button>
+                            </form>
+                          @else
+                            <button class="btn btn-sm btn-outline-secondary shadow-sm fw-bold ms-2" disabled>Không thể hủy</button>
+                          @endif
                         </td>
                     </tr>
                 @empty
