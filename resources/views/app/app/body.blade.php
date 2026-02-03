@@ -112,6 +112,7 @@
         @endforeach
     </div>
 </div>
+
 <div class="tab-pane fade" id="ex3-tabs-3" role="tabpanel" aria-labelledby="ex3-tab-3">
     <div class="row">
         @if($dem = 1)@endif

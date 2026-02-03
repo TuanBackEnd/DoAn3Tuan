@@ -205,7 +205,7 @@
                         <h6 class="text-uppercase fw-bold mb-4"> Liên hệ </h6>
                         <p><i class="fas fa-home me-3"></i> QUẬN 1 HCM, Việt Nam</p>
                         <p>
-                            <i class="fas fa-envelope me-3"></i> TUANPHUSHOP@gmail.com
+                            <i class="fas fa-envelope me-3"></i> DOANWEBSHOP@gmail.com
                         </p>
                         <p><i class="fas fa-phone me-3"></i> +84 899999999</p>
                     </div>
@@ -240,16 +240,20 @@
                             Mạng xã hội
                         </h6>
 
-                        <a href="#" class="me-4 text-reset">
+                        <a href="https://www.facebook.com/nike" 
+                        class="me-4 text-reset">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#" class="me-4 text-reset">
+                        <a href="https://twitter.com/Nike"
+                         class="me-4 text-reset">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#" class="me-4 text-reset">
+                        <a href="https://www.nike.com/"
+                         class="me-4 text-reset">
                             <i class="fab fa-google"></i>
                         </a>
-                        <a href="#" class="me-4 text-reset">
+                        <a href="https://www.instagram.com/nike/"
+                         class="me-4 text-reset">
                             <i class="fab fa-instagram"></i>
                         </a>
                     </div>

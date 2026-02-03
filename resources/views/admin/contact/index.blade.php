@@ -41,37 +41,37 @@
 
                                             <div class="form-group">
                                                 <label for="shop_name">Tên Shop</label>
-                                                <input type="text" name="shop_name" id="shop_name" class="form-control" value="{{ old('shop_name', $contactInfo->shop_name ?? '') }}" required>
+                                                <input type="text" name="shop_name" id="shop_name" class="form-control" placeholder="DOANWEB"  value="{{ old('shop_name', $contactInfo->shop_name ?? '') }}" required>
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="address">Địa chỉ</label>
-                                                <input type="text" name="address" id="address" class="form-control" value="{{ old('address', $contactInfo->address ?? '') }}" required>
+                                                <input type="text" name="address" id="address" placeholder="Quận 1, HCM" class="form-control" value="{{ old('address', $contactInfo->address ?? '') }}" required>
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="phone">Số Điện Thoại</label>
-                                                <input type="tel" name="phone" id="phone" class="form-control" value="{{ old('phone', $contactInfo->phone ?? '') }}" required>
+                                                <input type="tel" name="phone" id="phone" placeholder="+84 899999999" class="form-control" value="{{ old('phone', $contactInfo->phone ?? '') }}" required>
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="email">Email</label>
-                                                <input type="email" name="email" id="email" class="form-control" value="{{ old('email', $contactInfo->email ?? '') }}" required>
+                                                <input type="email" name="email" id="email" placeholder="DOANWEBSHOP@gmail.com" class="form-control" value="{{ old('email', $contactInfo->email ?? '') }}" required>
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="fax">Fax (Nếu có)</label>
-                                                <input type="text" name="fax" id="fax" class="form-control" value="{{ old('fax', $contactInfo->fax ?? '') }}">
+                                                <input type="text" name="fax" id="fax"  class="form-control" value="{{ old('fax', $contactInfo->fax ?? '') }}">
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="business_hours">Giờ Làm Việc</label>
-                                                <input type="text" name="business_hours" id="business_hours" class="form-control" value="{{ old('business_hours', $contactInfo->business_hours ?? '') }}" required>
+                                                <input type="text" name="business_hours" id="business_hours" placeholder="8:00 - 18:00" class="form-control" value="{{ old('business_hours', $contactInfo->business_hours ?? '') }}" required>
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="social_links">Liên kết Mạng Xã Hội</label>
-                                                <input type="text" name="social_links" id="social_links" class="form-control" value="{{ old('social_links', $contactInfo->social_links ?? '') }}">
+                                                <input type="text" name="social_links" id="social_links" class="form-control"  value="{{ old('social_links', $contactInfo->social_links ?? '') }}">
                                             </div>
 
                                             <div class="form-group">

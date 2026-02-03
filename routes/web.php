@@ -122,6 +122,7 @@ Route::get('/admin/thongke/thongke', [ThongKeController::class, 'thongKe'])->nam
 // Tồn kho
 Route::get('/admin/tonkho', [TonKhoController::class, 'index'])->name('admin.tonkho.index');
 Route::post('/admin/tonkho/nhap-them', [TonKhoController::class, 'nhapThem'])->name('tonkho.nhapThem');
+Route::post('/admin/tonkho/xuat-kho', [TonKhoController::class, 'xuatKho'])->name('tonkho.xuatKho');
 
 // Thêm chi tiết giày
 Route::get('/admin/them-chitiet-giay/{id}', [ChiTietGiayController::class, 'create']);

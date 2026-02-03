@@ -23,6 +23,11 @@
                                     {{ session('success') }}
                                 </div>
                             @endif
+                            @if(session('error'))
+                                <div class="alert alert-danger">
+                                    {{ session('error') }}
+                                </div>
+                            @endif
 
                             <div class="table-responsive">
                                 <table class="table border text-nowrap text-md-nowrap">
@@ -31,8 +36,9 @@
                                             <th>ID Chi Tiết</th>
                                             <th>Tên Giày</th>
                                             <th>Size</th>
-                                            <th>Số Lượng</th>
+                                            <th>Số Lượng Tồn</th>
                                             <th>Nhập Thêm</th>
+                                            <th>Xuất Kho (Hư hỏng)</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -49,6 +55,18 @@
                                                         <input type="number" name="so_luong_nhap" class="form-control me-2" style="width: 100px;" placeholder="Số lượng" min="1" required>
                                                         <button type="submit" class="btn btn-success btn-sm">Nhập thêm</button>
                                                     </form>
+                                                </td>
+                                                <td>
+                                                    @if($tk->so_luong > 0)
+                                                        <form action="{{ route('tonkho.xuatKho') }}" method="POST" class="d-flex">
+                                                            @csrf
+                                                            <input type="hidden" name="id_chitiet_giay" value="{{ $tk->id_chitiet_giay }}">
+                                                            <input type="number" name="so_luong_xuat" class="form-control me-2" style="width: 100px;" placeholder="Max: {{ $tk->so_luong }}" min="1" max="{{ $tk->so_luong }}" required>
+                                                            <button type="submit" class="btn btn-warning btn-sm">Xuất kho</button>
+                                                        </form>
+                                                    @else
+                                                        <span class="text-muted">Hết tồn</span>
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endforeach

@@ -44,4 +44,28 @@ class TonKhoController extends Controller
     return redirect()->back()->with('success', 'Đã nhập thêm tồn kho thành công!');
 }
 
+    /**
+     * Xuất kho - loại bỏ sản phẩm hư hỏng.
+     * Ràng buộc: số lượng xuất không được vượt quá tồn kho hiện tại.
+     */
+    public function xuatKho(Request $request)
+    {
+        $request->validate([
+            'id_chitiet_giay' => 'required|exists:chitiet_giay,id_chitiet_giay',
+            'so_luong_xuat' => 'required|integer|min:1',
+        ]);
+
+        $chiTietGiay = ChiTietGiay::find($request->id_chitiet_giay);
+
+        // Ràng buộc: số lượng xuất không vượt quá tồn hiện tại
+        if ($request->so_luong_xuat > $chiTietGiay->so_luong) {
+            return redirect()->back()->with('error', 'Số lượng xuất vượt quá tồn kho hiện tại (' . $chiTietGiay->so_luong . '). Vui lòng nhập số lượng hợp lệ.');
+        }
+
+        $chiTietGiay->so_luong -= $request->so_luong_xuat;
+        $chiTietGiay->save();
+
+        return redirect()->back()->with('success', 'Đã xuất kho thành công!');
+    }
+
 }
